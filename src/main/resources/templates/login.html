@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Customer Login')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="mfeo-card-panel p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="section-eyebrow">Customer Account</span>
+                        <h1 class="h3 fw-bold mt-2 mb-1">Welcome Back</h1>
+                        <p class="small text-muted mb-0">Sign in with your email or mobile number to manage your cart and order on WhatsApp.</p>
+                    </div>
+
+                    <div th:if="${cartPending}" class="alert alert-warning small fw-semibold" role="alert">
+                        <i class="bi bi-bag-heart-fill me-1"></i>
+                        Sign in or register now — we saved your selected food item and will add it to your cart automatically!
+                    </div>
+
+                    <div th:if="${loginError}" class="alert alert-danger small fw-semibold" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                        Invalid email/mobile number or password. Please try again.
+                    </div>
+
+                    <div th:if="${logoutSuccess}" class="alert alert-success small fw-semibold" role="alert">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        You have been signed out safely.
+                    </div>
+
+                    <form th:action="@{/login}" method="post" class="d-grid gap-3">
+                        <div>
+                            <label for="username" class="form-label fw-semibold">Email or Mobile Number</label>
+                            <input type="text" id="username" name="username" class="form-control form-control-lg"
+                                   placeholder="you@example.com or 9876543210" required autofocus>
+                        </div>
+
+                        <div>
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input type="password" id="password" name="password" class="form-control form-control-lg"
+                                   placeholder="Enter your password" required>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="remember-me" name="remember-me" checked>
+                            <label class="form-check-label small fw-medium" for="remember-me">
+                                Remember me on this device (stay signed in for 30 days)
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-mfeo-yellow btn-lg py-2 mt-1">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Continue
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4 pt-3 border-top">
+                        <p class="small text-muted mb-2">New to <span th:text="${restaurant.name}">MFEO Cafe &amp; Restaurant</span>?</p>
+                        <a th:href="@{/register}" class="btn btn-mfeo-dark w-100">Create Customer Account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

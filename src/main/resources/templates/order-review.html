@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Order Review')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="mfeo-card-panel p-4 p-md-5">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start border-bottom border-warning border-2 pb-3 mb-4 gap-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="veg-indicator"></span>
+                                <span class="small fw-bold text-uppercase text-warning-emphasis" th:text="${restaurant.name}">MFEO CAFE &amp; RESTAURANT</span>
+                            </div>
+                            <h1 class="h3 fw-bold mb-0">YOUR ORDER SUMMARY</h1>
+                        </div>
+                        <span class="badge bg-dark text-warning px-3 py-2 fs-6"
+                              th:text="${orderReview.totalItems + ' Total Items'}">0 Items</span>
+                    </div>
+
+                    <!-- Customer Info -->
+                    <div class="row g-3 mb-4 p-3 rounded-3 bg-light border">
+                        <div class="col-sm-6">
+                            <div class="small text-muted text-uppercase fw-bold">Customer Name</div>
+                            <div class="fw-bold fs-5" th:text="${orderReview.customerName}">Customer Name</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="small text-muted text-uppercase fw-bold">Mobile Number</div>
+                            <div class="fw-bold fs-5" th:text="${orderReview.customerMobile}">9876543210</div>
+                        </div>
+                    </div>
+
+                    <!-- Itemized Breakdown -->
+                    <div class="d-grid gap-3 mb-4">
+                        <div class="p-3 rounded-3 border bg-white" th:each="item : ${orderReview.items}">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="veg-indicator"></span>
+                                        <h2 class="h6 fw-bold mb-0" th:text="${item.foodName}">Aloo Paratha</h2>
+                                    </div>
+                                    <div class="small text-muted mt-1">
+                                        Price: <strong th:text="${item.formattedUnitPrice}">₹29</strong>
+                                        &nbsp;&bull;&nbsp;
+                                        Quantity: <strong th:text="${item.quantity}">2</strong>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="small text-muted">Subtotal</div>
+                                    <div class="h5 fw-bold mb-0" th:text="${item.formattedSubtotal}">₹58</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grand Total -->
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-dark text-white mb-4">
+                        <div>
+                            <div class="small text-warning fw-bold text-uppercase">Grand Total</div>
+                            <div class="small text-light opacity-75" th:text="${orderReview.totalItems + ' items selected'}">Total items</div>
+                        </div>
+                        <div class="display-6 fw-bold text-warning" th:text="${orderReview.formattedGrandTotal}">₹186</div>
+                    </div>
+
+                    <!-- WhatsApp Message Preview & Manual Send Disclosure -->
+                    <div class="mb-4">
+                        <h3 class="h6 fw-bold text-uppercase text-muted mb-2">WhatsApp Message Preview</h3>
+                        <div class="whatsapp-preview-box" th:text="${whatsAppOrder.message}">WhatsApp order preview</div>
+                        <div class="alert alert-info small mt-3 mb-0">
+                            <i class="bi bi-info-circle-fill me-1"></i>
+                            Clicking <strong>Place Order on WhatsApp</strong> opens WhatsApp (<strong th:text="${whatsAppOrder.displayPhoneNumber}">+91 7869547106</strong>) with this pre-filled message. Please tap <strong>Send</strong> in WhatsApp so the restaurant receives your order. Our team will contact you once your food is ready.
+                        </div>
+                    </div>
+
+                    <!-- Final Action Buttons -->
+                    <div class="d-flex flex-wrap justify-content-between gap-3 pt-2">
+                        <a th:href="@{/menu}" class="btn btn-mfeo-dark btn-lg px-4">
+                            <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+                        </a>
+
+                        <form th:action="@{/order/whatsapp}" method="post" target="_blank" class="m-0">
+                            <button type="submit" class="btn btn-whatsapp btn-lg px-4">
+                                <i class="bi bi-whatsapp me-2"></i>Place Order on WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

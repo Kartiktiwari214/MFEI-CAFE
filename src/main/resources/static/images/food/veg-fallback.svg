@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Pure Vegetarian Dish - MFEO Cafe and Restaurant">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#2b2612"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <circle cx="300" cy="170" r="86" fill="#232323" stroke="#facc15" stroke-width="4"/>
+  <circle cx="300" cy="170" r="64" fill="#141414" stroke="#facc15" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M272 178 C272 145, 328 145, 328 178 Z" fill="url(#gold)"/>
+  <rect x="262" y="182" width="76" height="8" rx="4" fill="#ffffff"/>
+  <circle cx="300" cy="142" r="5" fill="#22c55e"/>
+  <g transform="translate(520,24)">
+    <rect width="34" height="34" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="3"/>
+    <circle cx="17" cy="17" r="9" fill="#16a34a"/>
+  </g>
+  <text x="300" y="295" text-anchor="middle" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">MFEO CAFE &amp; RESTAURANT</text>
+  <text x="300" y="328" text-anchor="middle" fill="#e5e7eb" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">100% PURE VEGETARIAN KITCHEN</text>
+</svg>

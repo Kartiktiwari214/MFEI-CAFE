@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Menu')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="py-4">
+    <div class="container">
+        <!-- Flash Messages -->
+        <div class="alert alert-warning border-warning d-flex align-items-center justify-content-between shadow-sm mb-4"
+             th:if="${cartSuccess != null or loginCartMessage != null}" role="alert">
+            <div class="fw-semibold text-dark">
+                <i class="bi bi-bag-check-fill text-success me-2"></i>
+                <span th:text="${cartSuccess != null ? cartSuccess : loginCartMessage}">Added to cart</span>
+            </div>
+            <a th:href="@{/cart}" class="btn btn-mfeo-dark btn-sm ms-3">Go to Cart</a>
+        </div>
+
+        <!-- Menu Header & Search -->
+        <div class="mfeo-card-panel p-4 mb-4 bg-dark text-white">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <span class="veg-indicator"></span>
+                        <span class="text-warning small fw-bold text-uppercase">100% Pure Vegetarian Menu</span>
+                    </div>
+                    <h1 class="h2 fw-bold mb-1">Order Fresh Food</h1>
+                    <p class="small text-light opacity-75 mb-0">Browse all 15 categories or search by dish name.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form th:action="@{/menu}" method="get" class="d-flex gap-2">
+                        <input type="search" name="q" th:value="${searchQuery}"
+                               class="form-control form-control-lg"
+                               placeholder="Search Paneer, Paratha, Maggi, Pizza, Shake...">
+                        <button type="submit" class="btn btn-mfeo-yellow px-4">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        <a th:if="${isFilteredView}" th:href="@{/menu}" class="btn btn-mfeo-outline-light px-3 d-flex align-items-center">
+                            Reset
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Navigation Pills -->
+        <div class="mb-4">
+            <div th:replace="~{fragments/category-nav :: categoryNav(${allCategories}, ${selectedCategorySlug}, 'menu')}"></div>
+        </div>
+
+        <!-- Filtered View (Search or Single Category) -->
+        <div th:if="${isFilteredView}">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-warning border-2 pb-2 mb-4">
+                <h2 class="h4 fw-bold mb-0" th:text="${filterHeading}">Filtered Menu</h2>
+                <span class="badge bg-dark text-warning px-3 py-2" th:text="${#lists.size(filteredFoods) + ' items'}">0 items</span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(filteredFoods)}" class="mfeo-card-panel p-5 text-center">
+                <i class="bi bi-search fs-1 text-warning d-block mb-3"></i>
+                <h3 class="h5 fw-bold">No dishes matched your search</h3>
+                <p class="text-muted mb-3">Try another keyword or view our complete 15-category menu.</p>
+                <a th:href="@{/menu}" class="btn btn-mfeo-yellow px-4">Show Full Menu</a>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(filteredFoods)}" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                <div class="col" th:each="food : ${filteredFoods}">
+                    <div th:replace="~{fragments/food-card :: foodCard(${food}, ${#strings.isEmpty(selectedCategorySlug) ? '/menu' : '/menu?category=' + selectedCategorySlug})}"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Menu View (All 15 Categories) -->
+        <div th:if="${!isFilteredView}">
+            <div th:each="category : ${categories}" th:id="${'category-' + category.slug}" class="mb-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom border-warning border-2 pb-2 mb-4 gap-2">
+                    <div>
+                        <h2 class="h4 fw-bold mb-0" th:text="${category.name}">CATEGORY</h2>
+                        <p class="small text-muted mb-0" th:text="${category.description}">Description</p>
+                    </div>
+                    <span class="badge bg-dark text-warning px-3 py-2" th:text="${#lists.size(category.foods) + ' items'}">0 items</span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col" th:each="food : ${category.foods}" th:if="${food.available}">
+                        <div th:replace="~{fragments/food-card :: foodCard(${food}, ${'/menu#category-' + category.slug})}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="foodCard(food, returnUrl)" class="food-card">
+    <div class="food-card-img-wrap">
+        <img class="food-card-img"
+             loading="lazy"
+             decoding="async"
+             th:src="${food.imageUrl}"
+             th:alt="${food.name + ' - Pure Vegetarian'}"
+             th:data-fallback="@{${food.fallbackImageUrl}}"
+             onerror="this.onerror=null;this.src=this.dataset.fallback;">
+        <span th:if="${food.popular}" class="food-card-popular-tag">Popular</span>
+        <span class="veg-indicator food-card-veg-tag" title="100% Pure Vegetarian"></span>
+    </div>
+
+    <div class="food-card-body">
+        <div class="food-card-category" th:text="${food.category.name}">Category</div>
+        <h3 class="food-card-title" th:text="${food.name}">Food Name</h3>
+        <p class="food-card-desc" th:text="${food.description}">Freshly prepared pure vegetarian dish.</p>
+
+        <div class="food-card-footer">
+            <div class="food-price"
+                 th:text="${T(com.mfeo.cafe.util.PriceFormatter).formatInr(food.price)}">₹49</div>
+
+            <form th:action="@{/cart/add}" method="post" class="js-add-to-cart-form m-0">
+                <input type="hidden" name="foodId" th:value="${food.id}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="returnUrl" th:value="${returnUrl}">
+                <button type="submit" class="btn btn-mfeo-yellow btn-sm px-3 py-2">
+                    <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

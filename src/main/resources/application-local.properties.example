@@ -1,0 +1,15 @@
+# ==============================================================================
+# MFEO Cafe & Restaurant - Example Local Development Configuration
+# ==============================================================================
+# Copy this file to `application-local.properties` in the project root OR
+# `src/main/resources/application-local.properties` (both are gitignored).
+# Replace the placeholder password with your local MySQL 8 root password.
+# NEVER commit `application-local.properties` with real credentials to Git.
+# ==============================================================================
+
+spring.datasource.url=jdbc:mysql://localhost:3306/mfeo_cafe_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+spring.datasource.username=root
+spring.datasource.password=NifoLocal@2026
+
+# Optional: override Remember-Me signing key in local/prod environments
+mfeo.security.remember-me-key=mfeo-cafe-local-remember-me-key-change-in-prod

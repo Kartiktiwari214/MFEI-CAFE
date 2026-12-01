@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Contact & Location')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main>
+    <section class="py-4 bg-dark text-white border-bottom border-warning border-3">
+        <div class="container">
+            <h1 class="h2 fw-bold mb-1">Contact &amp; Directions</h1>
+            <p class="small text-light opacity-75 mb-0" th:text="${restaurant.name}">MFEO Cafe &amp; Restaurant</p>
+        </div>
+    </section>
+
+    <section th:replace="~{fragments/contact-section :: contactSection}"></section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

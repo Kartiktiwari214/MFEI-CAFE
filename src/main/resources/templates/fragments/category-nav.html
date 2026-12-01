@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="categoryNav(categories, selectedSlug, mode)" class="category-scroll-strip py-2">
+    <a th:if="${mode == 'menu'}"
+       th:href="@{/menu}"
+       class="category-pill"
+       th:classappend="${#strings.isEmpty(selectedSlug)} ? 'active'">
+        All Categories
+    </a>
+    <a th:each="cat : ${categories}"
+       th:href="${mode == 'anchor'} ? ${'#category-' + cat.slug} : @{/menu(category=${cat.slug})}"
+       class="category-pill"
+       th:classappend="${selectedSlug == cat.slug} ? 'active'"
+       th:text="${cat.name}">
+        Category
+    </a>
+</div>
+</body>
+</html>

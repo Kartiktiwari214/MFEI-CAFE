@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Home')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main>
+    <!-- Flash Alerts -->
+    <div class="container pt-3" th:if="${cartSuccess != null or loginCartMessage != null}">
+        <div class="alert alert-warning border-warning d-flex align-items-center justify-content-between shadow-sm" role="alert">
+            <div class="fw-semibold text-dark">
+                <i class="bi bi-bag-check-fill text-success me-2"></i>
+                <span th:text="${cartSuccess != null ? cartSuccess : loginCartMessage}">Added to cart</span>
+            </div>
+            <a th:href="@{/cart}" class="btn btn-mfeo-dark btn-sm ms-3">View Cart</a>
+        </div>
+    </div>
+
+    <!-- Hero Section (Clean Yellow/Black/White branding — food images appear only in food sections) -->
+    <section class="mfeo-hero">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <div class="mfeo-hero-badge mb-3">
+                        <span class="veg-indicator"></span>
+                        <span>100% Pure Vegetarian Kitchen &bull; Baroli, Indore</span>
+                    </div>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Fresh Indian Meals, Parathas &amp; Cafe Classics at
+                        <span class="text-warning" th:text="${restaurant.name}">MFEO Cafe &amp; Restaurant</span>
+                    </h1>
+                    <p class="lead text-light opacity-75 mb-4">
+                        Enjoy freshly cooked parathas, authentic thalis, crispy snacks, Maggi, chilled shakes, stone-baked veg pizzas, and grilled sandwiches opposite SVVV on Indore–Ujjain Road.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#complete-menu" class="btn btn-mfeo-yellow btn-lg px-4 py-2">
+                            <i class="bi bi-journal-richtext me-2"></i>Browse Menu
+                        </a>
+                        <a th:href="@{/menu}" class="btn btn-mfeo-outline-light btn-lg px-4 py-2">
+                            <i class="bi bi-search me-2"></i>Search &amp; Filter Menu
+                        </a>
+                        <a th:href="${restaurant.whatsappChatUrl}" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-whatsapp btn-lg px-4 py-2">
+                            <i class="bi bi-whatsapp me-2"></i>WhatsApp Order
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="mfeo-hero-card">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-2">ORDER IN 3 SIMPLE STEPS</span>
+                            <span class="veg-indicator" title="Pure Vegetarian"></span>
+                        </div>
+                        <div class="d-grid gap-3">
+                            <div class="mfeo-stat-box d-flex align-items-start gap-3">
+                                <span class="badge bg-warning text-dark rounded-circle p-2 fw-bold">1</span>
+                                <div>
+                                    <div class="fw-bold text-white">Pick Your Pure Veg Favorites</div>
+                                    <div class="small text-light opacity-75">Browse <span th:text="${totalMenuItems}">111</span> freshly prepared dishes across <span th:text="${totalCategories}">15</span> categories.</div>
+                                </div>
+                            </div>
+                            <div class="mfeo-stat-box d-flex align-items-start gap-3">
+                                <span class="badge bg-warning text-dark rounded-circle p-2 fw-bold">2</span>
+                                <div>
+                                    <div class="fw-bold text-white">Review Your Cart &amp; Total</div>
+                                    <div class="small text-light opacity-75">Sign in once with Remember Me, check item prices &amp; grand total.</div>
+                                </div>
+                            </div>
+                            <div class="mfeo-stat-box d-flex align-items-start gap-3">
+                                <span class="badge bg-warning text-dark rounded-circle p-2 fw-bold">3</span>
+                                <div>
+                                    <div class="fw-bold text-white">Send Order on WhatsApp</div>
+                                    <div class="small text-light opacity-75">Redirect directly to <span th:text="${restaurant.whatsappDisplay}">+91 7869547106</span> with your formatted order.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Introduction -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                    <span class="section-eyebrow">Welcome to MFEO</span>
+                    <h2 class="section-heading mt-2 mb-3">A Student-Friendly &amp; Family Pure Veg Cafe Near SVVV</h2>
+                    <p class="text-muted mb-0">
+                        Located on Indore - Ujjain Road opposite SVVV near Escape Cafe in Baroli, Indore, <strong th:text="${restaurant.name}">MFEO Cafe &amp; Restaurant</strong> brings together comforting homestyle Indian thalis, buttery stuffed parathas, spicy Maggi bowls, crispy baked samosas, cold coffee, shakes, veg burgers, pizzas, and sandwiches — all prepared fresh in a 100% vegetarian kitchen at honest prices.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="mfeo-card-panel p-3">
+                                <div class="fs-2 fw-extrabold text-dark" th:text="${totalCategories}">15</div>
+                                <div class="small fw-bold text-muted">Food Categories</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mfeo-card-panel p-3">
+                                <div class="fs-2 fw-extrabold text-dark" th:text="${totalMenuItems}">111</div>
+                                <div class="small fw-bold text-muted">Pure Veg Items</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Categories Section -->
+    <section id="food-categories" class="py-5">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="section-eyebrow">15 Curated Categories</span>
+                    <h2 class="section-heading mt-2 mb-0">Explore Our Categories</h2>
+                </div>
+                <a th:href="@{/menu}" class="btn btn-mfeo-dark btn-sm px-3 py-2">Open Dedicated Menu Page</a>
+            </div>
+
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+                <div class="col" th:each="cat : ${categories}">
+                    <a th:href="${'#category-' + cat.slug}" class="category-tile">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="veg-indicator"></span>
+                            <span class="badge bg-warning text-dark" th:text="${#lists.size(cat.foods) + ' items'}">5 items</span>
+                        </div>
+                        <div class="fw-bold" th:text="${cat.name}">Category Name</div>
+                        <div class="small text-muted mt-1">Jump to section &rarr;</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Food Items Section (Images shown on Food Cards) -->
+    <section id="popular-items" class="py-5 bg-white border-top border-bottom">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="section-eyebrow">Customer Favorites</span>
+                    <h2 class="section-heading mt-2 mb-0">Popular Pure Veg Dishes</h2>
+                </div>
+                <a href="#complete-menu" class="btn btn-mfeo-yellow btn-sm px-3 py-2">See All Items Below</a>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                <div class="col" th:each="food : ${popularFoods}">
+                    <div th:replace="~{fragments/food-card :: foodCard(${food}, '/#popular-items')}"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Restaurant Menu (All 15 Categories & Every Item) -->
+    <section id="complete-menu" class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="section-eyebrow">100% Pure Vegetarian</span>
+                <h2 class="section-heading mt-2">Complete Restaurant Menu</h2>
+                <p class="text-muted">Every category and every item served fresh at MFEO Cafe &amp; Restaurant.</p>
+            </div>
+
+            <div class="sticky-top bg-light py-2 border-bottom mb-4" style="top: 66px; z-index: 1010;">
+                <div th:replace="~{fragments/category-nav :: categoryNav(${categories}, '', 'anchor')}"></div>
+            </div>
+
+            <div th:each="category : ${categories}" th:id="${'category-' + category.slug}" class="mb-5 pt-2">
+                <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom border-warning border-2 pb-2 mb-4 gap-2">
+                    <div>
+                        <h3 class="h4 fw-bold mb-0" th:text="${category.name}">CATEGORY</h3>
+                        <p class="small text-muted mb-0" th:text="${category.description}">Category description</p>
+                    </div>
+                    <span class="badge bg-dark text-warning px-3 py-2" th:text="${#lists.size(category.foods) + ' Pure Veg Items'}">0 Items</span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col" th:each="food : ${category.foods}" th:if="${food.available}">
+                        <div th:replace="~{fragments/food-card :: foodCard(${food}, ${'/#category-' + category.slug})}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Google Maps Section -->
+    <section th:replace="~{fragments/contact-section :: contactSection}"></section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

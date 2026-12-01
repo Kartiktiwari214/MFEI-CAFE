@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark sticky-top mfeo-navbar">
+    <div class="container">
+        <a class="mfeo-brand" th:href="@{/}">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#FACC15"/>
+                <path d="M11 25C11 19.477 15.029 15 20 15C24.971 15 29 19.477 29 25H11Z" fill="#111111"/>
+                <rect x="9" y="26.5" width="22" height="3" rx="1.5" fill="#111111"/>
+                <circle cx="20" cy="12" r="2.2" fill="#16A34A"/>
+            </svg>
+            <div>
+                <div class="mfeo-brand-title" th:text="${restaurant.name}">MFEO Cafe &amp; Restaurant</div>
+                <div class="mfeo-brand-sub">100% Pure Vegetarian</div>
+            </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+            <a th:href="@{/cart}" class="btn btn-mfeo-yellow btn-sm position-relative px-2 py-1" aria-label="Shopping Cart">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge bg-dark text-warning ms-1 js-cart-count"
+                      th:classappend="${cartCount == 0} ? 'd-none'"
+                      th:text="${cartCount}">0</span>
+            </a>
+            <button class="navbar-toggler border-warning" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mfeoMainNav" aria-controls="mfeoMainNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mfeoMainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 mt-3 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link mfeo-nav-link" th:classappend="${currentPath == '/'} ? 'active'" th:href="@{/}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link mfeo-nav-link" th:classappend="${currentPath == '/menu'} ? 'active'" th:href="@{/menu}">Full Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link mfeo-nav-link" th:classappend="${currentPath == '/contact'} ? 'active'" th:href="@{/contact}">Contact &amp; Map</a>
+                </li>
+                <li class="nav-item" th:if="${isAuthenticated}">
+                    <a class="nav-link mfeo-nav-link" th:classappend="${currentPath == '/order-review'} ? 'active'" th:href="@{/order-review}">Order Review</a>
+                </li>
+            </ul>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <a th:href="@{/cart}" class="btn btn-mfeo-yellow btn-sm px-3 py-2 d-none d-lg-inline-flex align-items-center gap-2">
+                    <i class="bi bi-bag-fill"></i>
+                    <span>Cart</span>
+                    <span class="badge bg-dark text-warning js-cart-count"
+                          th:classappend="${cartCount == 0} ? 'd-none'"
+                          th:text="${cartCount}">0</span>
+                </a>
+
+                <div th:if="${!isAuthenticated}" class="d-flex align-items-center gap-2">
+                    <a th:href="@{/login}" class="btn btn-mfeo-outline-light btn-sm px-3 py-2">Login</a>
+                    <a th:href="@{/register}" class="btn btn-mfeo-yellow btn-sm px-3 py-2">Register</a>
+                </div>
+
+                <div th:if="${isAuthenticated}" class="d-flex align-items-center gap-2">
+                    <span class="text-light small fw-semibold px-2">
+                        <i class="bi bi-person-circle text-warning me-1"></i>
+                        <span th:text="${currentUserName}">Customer</span>
+                    </span>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-mfeo-outline-light btn-sm px-3 py-2">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
